@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ביאור הכוזרי</title>
+<meta name="theme-color" content="#1f5c52">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+/* Standalone build: no Claude, no network needed after first load. Fonts are system fonts so nothing is fetched. */
+:root{
+  --bg:#f5f6f4; --paper:#ffffff; --ink:#1d2321; --muted:#5f6a66; --line:#dde2df;
+  --accent:#1f5c52; --accent-soft:#e3efeb; --mark:#8a3b2e; --chip:#eef1ef; --hl:#fff1a8;
+  --f-book:"Frank Ruhl Libre","David","David CLM","Times New Roman",serif;
+  --f-ui:"Segoe UI","Assistant","Noto Sans Hebrew",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121615; --paper:#1a201e; --ink:#e6ebe8; --muted:#9aa6a1; --line:#2c3532;
+  --accent:#6fb8a8; --accent-soft:#1f2f2b; --mark:#e09a86; --chip:#222a28; --hl:#4a4320; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121615; --paper:#1a201e; --ink:#e6ebe8; --muted:#9aa6a1; --line:#2c3532;
+  --accent:#6fb8a8; --accent-soft:#1f2f2b; --mark:#e09a86; --chip:#222a28; --hl:#4a4320; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.6;direction:rtl}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar-in,.main{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar-in{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+.brand{font-family:var(--f-book);font-weight:700;font-size:1.35rem;color:var(--ink);text-decoration:none;margin-inline-end:auto}
+.tabs{display:flex;gap:4px;background:var(--chip);padding:3px;border-radius:999px}
+.tabs a{padding:5px 16px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:600}
+.tabs a[aria-current="page"]{background:var(--paper);color:var(--accent);box-shadow:0 1px 2px rgb(0 0 0/.08)}
+.main{padding-block:20px 60px}
+h1,h2,h3{font-family:var(--f-book);text-wrap:balance;margin:0}
+.m-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-block:4px 16px}
+.m-tabs button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:6px 14px;border-radius:8px;cursor:pointer}
+.m-tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.sec-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.sec-list a{display:grid;grid-template-columns:3.2em 1fr auto;gap:10px;align-items:baseline;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.sec-list a:hover,.sec-list a:focus-visible{background:var(--accent-soft)}
+.sec-n{font-family:var(--f-book);font-weight:700;color:var(--accent)}
+.sec-t{font-family:var(--f-book);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);opacity:.75}
+.crumbs{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.95rem;flex-wrap:wrap}
+.crumbs a{color:var(--accent);text-decoration:none}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-block:12px}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:7px 14px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.btn:focus-visible,.tabs a:focus-visible,.m-tabs button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.book{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 22px;font-family:var(--f-book);font-size:1.18rem;line-height:1.85}
+.book h1{font-size:1.5rem;margin-bottom:10px;color:var(--accent)}
+.book p{margin:0 0 .6em}
+.spk{font-weight:700;color:var(--mark)}
+.biur{margin-top:28px}
+.biur-head h2{font-size:1.3rem;margin-bottom:10px}
+.prose{font-size:1.06rem;max-width:68ch}
+.prose h3{font-size:1.12rem;margin:1.2em 0 .3em;color:var(--accent)}
+.prose p{margin:0 0 .8em}
+.prose ul{margin:0 0 .8em;padding-inline-start:1.2em}
+.prose strong{font-family:var(--f-book);font-weight:700}
+.cite{font-size:.72em;vertical-align:super;color:var(--accent);text-decoration:none;font-weight:700;padding:0 1px}
+.secref{color:var(--accent);text-decoration:underline dotted;text-underline-offset:3px}
+.status{color:var(--muted);font-size:.95rem}
+details.src{margin-top:18px;border-top:1px solid var(--line);padding-top:10px;color:var(--muted);font-size:.92rem}
+details.src summary{cursor:pointer;font-weight:600}
+details.src ol{padding-inline-start:1.6em;margin:.5em 0}
+details.src a{color:var(--accent)}
+.empty{background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:18px;color:var(--muted)}
+.hint{color:var(--muted);font-size:.92rem}
+.err{color:var(--mark)}
+.lead{color:var(--muted);margin:0 0 14px}
+.s-row{display:flex;gap:8px}
+.s-row input{flex:1;min-width:0;font:inherit;font-size:1.05rem;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.results{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.results a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.results a:hover,.results a:focus-visible{border-color:var(--accent)}
+.results b{font-family:var(--f-book);color:var(--accent)}
+.results .where{font-size:.8rem;color:var(--muted);margin-inline-start:6px}
+.results p{margin:4px 0 0;font-size:.95rem;color:var(--muted)}
+mark{background:var(--hl);color:inherit;border-radius:2px}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="#">ביאור הכוזרי</a>
+  <nav class="tabs" aria-label="מצב">
+    <a href="#" id="tab-read">עיון</a>
+    <a href="#find" id="tab-find">חיפוש</a>
+  </nav>
+</div></header>
+<main class="main" id="view"><p class="status">טוען את הספר…</p></main>
+
+<script>
+"use strict";
+const HEB = n => { let o=''; for (const [v,c] of [[100,'ק'],[90,'צ'],[80,'פ'],[70,'ע'],[60,'ס'],[50,'נ'],[40,'מ'],[30,'ל'],[20,'כ'],[10,'י'],[9,'ט'],[8,'ח'],[7,'ז'],[6,'ו'],[5,'ה'],[4,'ד'],[3,'ג'],[2,'ב'],[1,'א']]) while(n>=v){o+=c;n-=v} return o.replace('יה','טו').replace('יו','טז') };
+const VAL = {'א':1,'ב':2,'ג':3,'ד':4,'ה':5,'ו':6,'ז':7,'ח':8,'ט':9,'י':10,'כ':20,'ל':30,'מ':40,'נ':50,'ס':60,'ע':70,'פ':80,'צ':90,'ק':100};
+const gnum = s => [...s].reduce((a,c)=>a+(VAL[c]||0),0);
+let BOOK=null, SEC={}, ORDER=[], LES={};
+const BIURF = {};
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Data comes embedded (single-file build: window.KZ) or from data/ files (installable build).
+const j = u => window.KZ && KZ[u] ? Promise.resolve(KZ[u]) : fetch(u).then(r=>{ if(!r.ok) throw new Error(u); return r.json() });
+async function loadBase(){
+  const [book, lessons] = await Promise.all([j('data/kuzari.json'), j('data/lessons.json')]);
+  BOOK=book; for (const M of BOOK) for (const s of M.s){ s.k=M.k; SEC[s.id]=s; ORDER.push(s.id) }
+  for (const L of lessons) LES[L.id]=L;
+}
+const biur = k => BIURF[k] ??= j(`data/biur-${k}.json`).catch(()=>({}));
+const secName = id => { const [k,n]=id.split(':'); return `מאמר ${HEB(+k)}, סעיף ${HEB(+n)}` };
+const secHash = id => 's-'+id.replace(':','-');
+
+/* ---------- light markdown with citations ---------- */
+function md(text, refs){
+  const lines = esc(text).split('\n'); let out='', list=false, para=[];
+  const inline = s => s
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\[(\d{1,3})\]/g,(m,n)=>{ const r=refs?.[n]; return !r ? '' : r.href ? `<a class="cite" href="${esc(r.href)}" target="_blank" rel="noopener" title="${esc(r.title)}">${n}</a>` : `<span class="cite" title="${esc(r.title)}">${n}</span>` })
+    .replace(/\(([אבגדה]),\s*([א-ק]{1,4})(?:[-–]([א-ק]{1,4}))?\)/g,(m,k,a)=>{ const id=`${gnum(k)}:${gnum(a)}`; return SEC[id] ? `<a class="secref" href="#${secHash(id)}">${m}</a>` : m });
+  const flushP=()=>{ if(para.length){ out+=`<p>${inline(para.join(' '))}</p>`; para=[] } };
+  for (const raw of lines){ const l=raw.trim();
+    if(!l){ flushP(); if(list){out+='</ul>';list=false} continue }
+    let m;
+    if((m=l.match(/^#{1,4}\s+(.*)$/))){ flushP(); if(list){out+='</ul>';list=false} out+=`<h3>${inline(m[1])}</h3>`; continue }
+    if((m=l.match(/^[-*•]\s+(.*)$/))){ flushP(); if(!list){out+='<ul>';list=true} out+=`<li>${inline(m[1])}</li>`; continue }
+    if(list){out+='</ul>';list=false} para.push(l);
+  }
+  flushP(); if(list) out+='</ul>'; return out;
+}
+const fmtT = t => `${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;
+function srcList(list){
+  if(!list.length) return '';
+  return `<details class="src"><summary>מקורות (${list.length})</summary><ol>${list.map((c,i)=>{ const L=LES[c.l]; return `<li value="${i+1}">${L.link ? `<a href="${esc(L.link)}?t=${c.t}" target="_blank" rel="noopener">${esc(L.title)}</a>` : esc(L.title)} · ${fmtT(c.t)}</li>` }).join('')}</ol></details>`;
+}
+
+/* ---------- views ---------- */
+const $view = document.getElementById('view');
+function route(){ const h=decodeURIComponent(location.hash.slice(1));
+  if(h==='find' || h.startsWith('find=')) return {v:'find', q:h.slice(5)};
+  let m=h.match(/^s-(\d)-(\d+)$/); if(m && SEC[`${m[1]}:${m[2]}`]) return {v:'sec', id:`${m[1]}:${m[2]}`};
+  m=h.match(/^m-(\d)$/); return {v:'list', k: m? +m[1] : (+localGet('maamar')||1)};
+}
+function localGet(k){ try{return localStorage.getItem('kz-'+k)}catch{return null} }
+function localSet(k,v){ try{localStorage.setItem('kz-'+k,v)}catch{} }
+function setTabs(v){ document.getElementById('tab-read').setAttribute('aria-current', v!=='find'?'page':'false'); document.getElementById('tab-find').setAttribute('aria-current', v==='find'?'page':'false') }
+function render(){ if(!BOOK) return; const r=route(); setTabs(r.v);
+  if(r.v==='list') return renderList(r.k);
+  if(r.v==='sec') return renderSec(r.id);
+  return renderFind(r.q);
+}
+async function renderList(k){ localSet('maamar',k);
+  const M=BOOK[k-1]; const B=await biur(k); if(route().v!=='list') return;
+  $view.innerHTML = `<p class="lead">ספר הכוזרי, תרגום ר' יהודה אבן תיבון (מהדורת צפרוני). בחרו סעיף כדי לקרוא אותו עם ביאור.</p>
+  <div class="m-tabs" role="group" aria-label="מאמר">${BOOK.map(x=>`<button type="button" data-k="${x.k}" aria-pressed="${x.k===k}">מאמר ${x.l}</button>`).join('')}</div>
+  <ul class="sec-list">${M.s.map(s=>`<li><a href="#${secHash(s.id)}"><span class="sec-n">${s.l}</span><span class="sec-t">${esc(s.x.slice(0,90))}</span>${B[s.id.replace(':','-')]?'<span class="dot" title="יש ביאור"></span>':'<span></span>'}</a></li>`).join('')}</ul>`;
+  $view.querySelectorAll('.m-tabs button').forEach(b=>b.onclick=()=>{ location.hash='m-'+b.dataset.k });
+}
+function bookHTML(s){
+  return s.x.split('\n').map(p=>{ const e=esc(p).replace(/\+([^+]{2,40})\+/g,'<span class="hint">($1)</span>').replace(/\/([^/]{1,20})\//g,'[$1]');
+    return `<p>${e.replace(/^((?:פרק [א-י]+\.\s*|חתימת הספר\.\s*)?(?:ו?אמר(?: לו)? (?:החבר|הכוזרי|הפילוסוף|החכם|הנוצרי|המלך)|אמר יהודה בן שאול[^:]*:[^:]*)[:]?)/,'<span class="spk">$1</span>')}</p>` }).join('');
+}
+async function renderSec(id){
+  const s=SEC[id]; const i=ORDER.indexOf(id); const prev=ORDER[i-1], next=ORDER[i+1];
+  $view.innerHTML = `<div class="crumbs"><a href="#m-${s.k}">מאמר ${HEB(s.k)}</a><span>›</span><span>סעיף ${s.l}</span></div>
+  <div class="nav">${prev?`<a class="btn" href="#${secHash(prev)}">→ ${esc(secName(prev).split(', ')[1])}</a>`:'<span></span>'}${next?`<a class="btn" href="#${secHash(next)}">${esc(secName(next).split(', ')[1])} ←</a>`:'<span></span>'}</div>
+  <article class="book"><h1>${esc(secName(id))}</h1>${bookHTML(s)}</article>
+  <section class="biur"><div class="biur-head"><h2>ביאור</h2></div><div id="b-body"><p class="status">טוען…</p></div></section>`;
+  window.scrollTo(0,0);
+  const doc=(await biur(s.k))[id.replace(':','-')];
+  const body=document.getElementById('b-body'); if(!body || route().id!==id) return;
+  if(!doc){ body.innerHTML='<p class="empty">אין עדיין ביאור לסעיף הזה.</p>'; return }
+  const refs={}; (doc.refs||[]).forEach((r,ix)=>{ const L=LES[r.l]; if(L) refs[ix+1]={href: L.link ? `${L.link}?t=${r.t}` : '', title:`${L.title} · ${fmtT(r.t)}`} });
+  body.innerHTML = `<div class="prose">${md(doc.md, refs)}</div>${srcList((doc.refs||[]).filter(r=>LES[r.l]))}`;
+}
+
+/* ---------- local search over the book and the biurim (no model, no network) ---------- */
+const PFX = /^[והבלמשכ]{1,2}(?=[א-ת]{3,})/;
+const STOP=new Set('של את על עם מה מי למה איך האם זה זו הוא היא הם לא כי גם או אם יש אין כל לפי אצל בין מן אל עד כן רק'.split(' '));
+const norm = s => s.replace(/[֑-ׇ]/g,'');
+function terms(q){ return [...new Set(norm(q).replace(/["'״׳?.,:;!()]/g,' ').split(/\s+/).filter(w=>w.length>=2).flatMap(w=>[w, w.replace(PFX,'')]).filter(w=>w.length>=2 && !STOP.has(w)))] }
+function score(text, ts){ let s=0, hit=0; for(const t of ts){ const n=text.split(t).length-1; if(n){ hit++; s+=(1+Math.log(n))*(t.length>=4?1.5:1) } } return s*hit }
+const plain = m => m.replace(/\[(\d{1,3}|F:[^\]]+)\]/g,'').replace(/[#*]/g,'');
+let IDX=null;
+async function index(){ if(IDX) return IDX;
+  const B = await Promise.all(BOOK.map(M=>biur(M.k)));
+  IDX = ORDER.map(id=>{ const d=B[SEC[id].k-1][id.replace(':','-')]; return {id, book:norm(SEC[id].x), biur: d? norm(plain(d.md)) : ''} });
+  return IDX }
+function snippet(text, ts){
+  let at=-1, len=0; for(const t of ts){ const p=text.indexOf(t); if(p>=0 && (at<0||p<at)){ at=p; len=t.length } }
+  if(at<0) return '';
+  const a=Math.max(0,at-70), b=Math.min(text.length, at+len+110);
+  let s=esc((a?'…':'')+text.slice(a,b).replace(/\s+/g,' ')+(b<text.length?'…':''));
+  for(const t of [...ts].sort((x,y)=>y.length-x.length)) s=s.split(esc(t)).join(`<mark>${esc(t)}</mark>`);
+  return s;
+}
+async function renderFind(q){
+  $view.innerHTML=`<h1 style="font-size:1.4rem;margin-bottom:6px">חיפוש בספר ובביאור</h1>
+  <p class="lead">מחפש מילים בלשון הספר ובביאורים, ומראה את הסעיפים המתאימים ביותר.</p>
+  <form class="s-row" id="f" role="search"><input id="q" type="search" placeholder="למשל: שבוע, סגולה, יש מאין" aria-label="מילות חיפוש"><button class="btn primary" type="submit">חפש</button></form>
+  <div id="res"></div>`;
+  const inp=document.getElementById('q'); inp.value=q||'';
+  document.getElementById('f').onsubmit=ev=>{ ev.preventDefault(); const v=inp.value.trim(); if(v) location.hash='find='+encodeURIComponent(v) };
+  if(!q){ inp.focus(); return }
+  const out=document.getElementById('res'); out.innerHTML='<p class="status">מחפש…</p>';
+  const ts=terms(q); if(!ts.length){ out.innerHTML='<p class="empty">נסו מילים אחרות.</p>'; return }
+  const idx=await index();
+  const hits=idx.map(r=>({r, s: score(r.book,ts)*2 + score(r.biur,ts)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,40);
+  if(route().v!=='find') return;
+  if(!hits.length){ out.innerHTML='<p class="empty">לא נמצאו סעיפים עם המילים האלה.</p>'; return }
+  out.innerHTML=`<p class="hint">${hits.length===40?'40 התוצאות הראשונות':hits.length+' תוצאות'}</p><ul class="results">${hits.map(({r})=>{
+    const inBook=snippet(r.book,ts); const sn=inBook || snippet(r.biur,ts);
+    return `<li><a href="#${secHash(r.id)}"><b>${esc(secName(r.id))}</b><span class="where">${inBook?'בלשון הספר':'בביאור'}</span><p>${sn}</p></a></li>` }).join('')}</ul>`;
+}
+
+window.addEventListener('hashchange', render);
+loadBase().then(render).catch(()=>{ $view.innerHTML='<p class="empty err">לא הצלחתי לטעון את קובצי הספר. רעננו את הדף.</p>' });
+if('serviceWorker' in navigator && location.protocol.startsWith('http') && !window.KZ) navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
